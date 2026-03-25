@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Book a Room - Luxury Stay</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-87XJ43P3ZR"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-87XJ43P3ZR');
+</script>
+</head>
+<body>
+
+<!-- Navigation Bar -->
+    <nav>
+        <a href="index.html" class="logo">
+    Luxury <span>Stay</span>
+</a>
+    
+        <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="booking.html">Book Room</a></li>
+            <li><a href="contact.html">Contact</a></li>
+        </ul>
+    </nav>
+
+    <div class="container">
+        <h2>Filter Rooms</h2>
+
+        <!-- Filter Section -->
+        <div class="filters">
+            <select>
+                <option>Select Class</option>
+                <option>1st Class</option>
+                <option>2nd Class</option>
+            </select>
+
+            <select>
+                <option>Select Price Range</option>
+                <option>$50 - $100</option>
+                <option>$100 - $200</option>
+                <option>$200+</option>
+            </select>
+
+            <select>
+                <option>Select Bed Type</option>
+                <option>Single Bed</option>
+                <option>Double Bed</option>
+            </select>
+        </div>
+
+        <!-- Booking Form -->
+        <h2>Book Your Stay</h2>
+        <form class="booking-form">
+    
+    <input type="text" placeholder="Full Name" required>
+    <input type="email" placeholder="Email Address" required>
+
+    <!-- Check-in Date -->
+    <input type="text" 
+           placeholder="Check-In Date" 
+           onfocus="(this.type='date')" 
+           onblur="if(!this.value)this.type='text'" 
+           required>
+
+    <!-- Check-in Time -->
+    <input type="text" 
+           placeholder="Check-In Time" 
+           onfocus="(this.type='time')" 
+           onblur="if(!this.value)this.type='text'" 
+           required>
+
+    <!-- Check-out Date -->
+    <input type="text" 
+           placeholder="Check-Out Date" 
+           onfocus="(this.type='date')" 
+           onblur="if(!this.value)this.type='text'" 
+           required>
+
+    <!-- Check-out Time -->
+    <input type="text" 
+           placeholder="Check-Out Time" 
+           onfocus="(this.type='time')" 
+           onblur="if(!this.value)this.type='text'" 
+           required>
+
+    <button type="submit">Confirm Booking</button>
+            <p id="confirmationMsg" style="color: green; display: none; font-weight: bold;">
+     Booking Confirmed! We look forward to your stay.
+</p>
+</form>
+    </div>
+
+</body>
+</html>
+
+<script>
+document.querySelector(".booking-form").addEventListener("submit", function(e) {
+    e.preventDefault();
+
+    if (window.plausible) {
+        plausible('BookingConfirmed');
+    }
+
+    alert("Booking Confirmed!");
+    this.reset();
+});
+</script>
+<style>
+    /* Stylish Text Logo */
+.logo {
+    font-size: 26px;
+    font-weight: 700;
+    text-decoration: none;
+    letter-spacing: 2px;
+    color: white;
+    position: relative;
+    transition: 0.3s ease;
+}
+
+/* Highlight "Stay" */
+.logo span {
+    color: #f39c12;
+    font-weight: 800;
+}
+
+/* Underline animation */
+.logo::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -5px;
+    width: 0%;
+    height: 2px;
+    background: #f39c12;
+    transition: 0.4s ease;
+}
+
+.logo:hover::after {
+    width: 100%;
+}
+
+.logo:hover {
+    transform: scale(1.05);
+}
+</style>
+
